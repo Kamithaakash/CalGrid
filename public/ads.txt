@@ -1,0 +1,3 @@
+# Google AdSense Authorized Sellers (ads.txt)
+# Replace pub-XXXXXXXXXXXXXXXX with your approved AdSense Publisher ID in Step 9.
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
