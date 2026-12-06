@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { z } from "zod";
+import { parseQueryParams } from "./query-params";
+
+const emptySubscribe = () => () => {};
+const getClientSearch = () => window.location.search;
+const getServerSearch = () => "";
 
 /**
  * Syncs validated calculator state to the browser URL via window.history.replaceState
@@ -36,4 +42,53 @@ export function useDebouncedUrlSync(
 
     return () => window.clearTimeout(timer);
   }, [serialized, delayMs]);
+}
+
+/**
+ * Hydrates initial calculator state from Zod-validated URL query parameters
+ * using useSyncExternalStore (zero hydration mismatch, zero setState-in-effect).
+ */
+export function useCalculatorUrlState<T>(
+  schema: z.ZodType<T>,
+  defaults: T,
+): {
+  state: T;
+  hasInitialQuery: boolean;
+  setState: (updater: T | ((prev: T) => T)) => void;
+  resetState: () => void;
+} {
+  const initialSearch = useSyncExternalStore(
+    emptySubscribe,
+    getClientSearch,
+    getServerSearch,
+  );
+
+  const hydratedDefaults = useMemo(() => {
+    if (!initialSearch || initialSearch.length <= 1) {
+      return defaults;
+    }
+    return parseQueryParams(new URLSearchParams(initialSearch), schema, defaults);
+  }, [initialSearch, schema, defaults]);
+
+  const [override, setOverride] = useState<T | null>(null);
+  const state = override ?? hydratedDefaults;
+  const hasInitialQuery = Boolean(initialSearch && initialSearch.length > 1);
+
+  const setState = useCallback(
+    (updater: T | ((prev: T) => T)) => {
+      setOverride((prev) => {
+        const current = prev ?? hydratedDefaults;
+        return typeof updater === "function"
+          ? (updater as (prev: T) => T)(current)
+          : updater;
+      });
+    },
+    [hydratedDefaults],
+  );
+
+  const resetState = useCallback(() => {
+    setOverride(defaults);
+  }, [defaults]);
+
+  return { state, hasInitialQuery, setState, resetState };
 }

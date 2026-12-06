@@ -1,4 +1,5 @@
 import { PRICING_LAST_UPDATED_ISO, PRICING_UPDATED_BADGE } from "./pricing-rates";
+import { AI_BATCH_1_CALCULATORS } from "./guides/ai-batch-1";
 
 export type CalculatorCategorySlug = "ai" | "cloud" | "saas";
 
@@ -84,9 +85,11 @@ export const CATEGORIES: readonly CategoryMeta[] = [
 
 /**
  * Master Strategy/Registry catalog of calculators.
- * Populated batch-by-batch starting with Batch 1 (Calculators #1-5) in Step 4.
+ * Batch 1 (AI API Calculators #1-5) is live; Batch 2 & 3 expand in Step 7.
  */
-export const CALCULATORS: readonly CalculatorMeta[] = [];
+export const CALCULATORS: readonly CalculatorMeta[] = [
+  ...AI_BATCH_1_CALCULATORS,
+];
 
 /**
  * Policy & directory routes currently live on the site.
@@ -98,6 +101,8 @@ export const PUBLISHED_STATIC_ROUTES: readonly {
   changeFrequency: "weekly" | "monthly";
 }[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
+  { path: "/calculators", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/calculators/ai", priority: 0.85, changeFrequency: "weekly" },
 ];
 
 export const DEFAULT_UPDATED_LABEL = PRICING_UPDATED_BADGE;
