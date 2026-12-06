@@ -103,6 +103,10 @@ export const PUBLISHED_STATIC_ROUTES: readonly {
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/calculators", priority: 0.9, changeFrequency: "weekly" },
   { path: "/calculators/ai", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/privacy-policy", priority: 0.4, changeFrequency: "monthly" },
+  { path: "/terms", priority: 0.4, changeFrequency: "monthly" },
 ];
 
 export const DEFAULT_UPDATED_LABEL = PRICING_UPDATED_BADGE;
