@@ -2,6 +2,7 @@ import { PRICING_LAST_UPDATED_ISO, PRICING_UPDATED_BADGE } from "./pricing-rates
 import { AI_BATCH_1_CALCULATORS } from "./guides/ai-batch-1";
 import { BATCH_2A_CALCULATORS } from "./guides/batch-2a";
 import { BATCH_2B_CALCULATORS } from "./guides/batch-2b";
+import { BATCH_3_CALCULATORS } from "./guides/batch-3";
 
 export type CalculatorCategorySlug = "ai" | "cloud" | "saas";
 
@@ -86,13 +87,14 @@ export const CATEGORIES: readonly CategoryMeta[] = [
 ] as const;
 
 /**
- * Master Strategy/Registry catalog of calculators.
- * Batch 1 (#1-5) + Batch 2A (#6-10) + Batch 2B (#11-15) are live; Batch 3 (#16-20) next.
+ * Master Strategy/Registry catalog of all 20 launch calculators:
+ * AI (#1-7), Cloud (#8-13), and SaaS (#14-20).
  */
 export const CALCULATORS: readonly CalculatorMeta[] = [
   ...AI_BATCH_1_CALCULATORS,
   ...BATCH_2A_CALCULATORS,
   ...BATCH_2B_CALCULATORS,
+  ...BATCH_3_CALCULATORS,
 ];
 
 /**

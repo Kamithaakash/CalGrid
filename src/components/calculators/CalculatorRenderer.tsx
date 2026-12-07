@@ -15,6 +15,11 @@ import { VideoStreamingCalculator } from "./VideoStreamingCalculator";
 import { K8sVsPaasCalculator } from "./K8sVsPaasCalculator";
 import { AiSaasMarginCalculator } from "./AiSaasMarginCalculator";
 import { StripeFeeCalculator } from "./StripeFeeCalculator";
+import { SaasChurnCalculator } from "./SaasChurnCalculator";
+import { FreelanceRateCalculator } from "./FreelanceRateCalculator";
+import { ColdEmailCalculator } from "./ColdEmailCalculator";
+import { ShopifyMarginCalculator } from "./ShopifyMarginCalculator";
+import { CloudRiSavingsCalculator } from "./CloudRiSavingsCalculator";
 
 export interface CalculatorRendererProps {
   slug: string;
@@ -52,6 +57,16 @@ export function CalculatorRenderer({ slug }: CalculatorRendererProps) {
       return <AiSaasMarginCalculator />;
     case "stripe-fee-calculator":
       return <StripeFeeCalculator />;
+    case "saas-churn-mrr-calculator":
+      return <SaasChurnCalculator />;
+    case "freelance-developer-rate-calculator":
+      return <FreelanceRateCalculator />;
+    case "cold-email-infrastructure-cost-calculator":
+      return <ColdEmailCalculator />;
+    case "shopify-profit-margin-calculator":
+      return <ShopifyMarginCalculator />;
+    case "cloud-reserved-instance-savings-calculator":
+      return <CloudRiSavingsCalculator />;
     default:
       return null;
   }
