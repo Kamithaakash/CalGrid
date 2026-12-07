@@ -334,3 +334,82 @@ export const SERVERLESS_POSTGRES_RATES = {
     },
   },
 } as const;
+
+/**
+ * Object storage benchmark rates: AWS S3 Standard (us-east-1) vs. Cloudflare R2 (USD).
+ */
+export const OBJECT_STORAGE_RATES = {
+  awsS3: {
+    storagePerGbMonth: 0.023,
+    classAPer1M: 5.0,
+    classBPer1M: 0.4,
+    freeEgressGb: 100,
+    egressPerGb: 0.09,
+  },
+  cloudflareR2: {
+    freeStorageGb: 10,
+    storagePerGbMonth: 0.015,
+    freeClassA: 1_000_000,
+    classAPer1M: 4.5,
+    freeClassB: 10_000_000,
+    classBPer1M: 0.36,
+    egressPerGb: 0.0,
+  },
+} as const;
+
+/**
+ * Video streaming & CDN benchmark rates (USD).
+ */
+export const VIDEO_STREAMING_RATES = {
+  cloudflareStream: {
+    storagePer1kMinutes: 5.0,
+    deliveryPer1kMinutes: 1.0,
+  },
+  mux: {
+    storagePer1kMinutes: 3.0,
+    deliveryPer1kMinutes1080p: 1.2,
+    encodingPer1kNewMinutes: 15.0,
+  },
+  awsCloudFront: {
+    s3StoragePerGb: 0.023,
+    egressPerGb: 0.085,
+  },
+} as const;
+
+/**
+ * Kubernetes (EKS/GKE) vs. Managed PaaS (Render / Railway) benchmark rates (USD).
+ */
+export const K8S_VS_PAAS_RATES = {
+  kubernetes: {
+    controlPlaneMonthlyUsd: 73.0,
+    albAndNatMonthlyUsd: 55.0,
+    vcpuMonthlyUsd: 26.0,
+    ramGbMonthlyUsd: 3.5,
+    egressPerGbUsd: 0.09,
+  },
+  render: {
+    vcpuMonthlyUsd: 36.0,
+    ramGbMonthlyUsd: 7.0,
+    includedEgressGb: 100,
+    egressPerGbUsd: 0.1,
+  },
+  railway: {
+    vcpuMonthlyUsd: 20.0,
+    ramGbMonthlyUsd: 10.0,
+    egressPerGbUsd: 0.1,
+    baseProUsd: 20.0,
+  },
+} as const;
+
+/**
+ * Payment gateway fee benchmark rates (USD).
+ */
+export const PAYMENT_GATEWAY_RATES = {
+  stripeUsDomestic: { label: "Stripe US Domestic Card", percent: 2.9, fixedUsd: 0.3, capUsd: null },
+  stripeInternational: { label: "Stripe International Card", percent: 4.4, fixedUsd: 0.3, capUsd: null },
+  stripeIntlFx: { label: "Stripe International + FX Conversion", percent: 5.4, fixedUsd: 0.3, capUsd: null },
+  stripeAch: { label: "Stripe ACH Direct Debit (US)", percent: 0.8, fixedUsd: 0.0, capUsd: 5.0 },
+  stripeBillingAddonPercent: 0.7,
+  paypalStandard: { label: "PayPal Standard US", percent: 3.49, fixedUsd: 0.49 },
+  merchantOfRecord: { label: "Paddle / Lemon Squeezy (MoR)", percent: 5.0, fixedUsd: 0.5 },
+} as const;

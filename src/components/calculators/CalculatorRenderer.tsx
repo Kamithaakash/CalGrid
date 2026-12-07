@@ -10,6 +10,11 @@ import { GpuVsApiCalculator } from "./GpuVsApiCalculator";
 import { WorkersVsLambdaCalculator } from "./WorkersVsLambdaCalculator";
 import { VercelOverageCalculator } from "./VercelOverageCalculator";
 import { NeonVsSupabaseCalculator } from "./NeonVsSupabaseCalculator";
+import { S3VsR2Calculator } from "./S3VsR2Calculator";
+import { VideoStreamingCalculator } from "./VideoStreamingCalculator";
+import { K8sVsPaasCalculator } from "./K8sVsPaasCalculator";
+import { AiSaasMarginCalculator } from "./AiSaasMarginCalculator";
+import { StripeFeeCalculator } from "./StripeFeeCalculator";
 
 export interface CalculatorRendererProps {
   slug: string;
@@ -37,6 +42,16 @@ export function CalculatorRenderer({ slug }: CalculatorRendererProps) {
       return <VercelOverageCalculator />;
     case "neon-vs-supabase-pricing-calculator":
       return <NeonVsSupabaseCalculator />;
+    case "aws-s3-vs-cloudflare-r2-cost":
+      return <S3VsR2Calculator />;
+    case "video-streaming-bandwidth-cost-calculator":
+      return <VideoStreamingCalculator />;
+    case "kubernetes-vs-paas-cost-calculator":
+      return <K8sVsPaasCalculator />;
+    case "ai-saas-gross-margin-calculator":
+      return <AiSaasMarginCalculator />;
+    case "stripe-fee-calculator":
+      return <StripeFeeCalculator />;
     default:
       return null;
   }
