@@ -1,5 +1,6 @@
 import { PRICING_LAST_UPDATED_ISO, PRICING_UPDATED_BADGE } from "./pricing-rates";
 import { AI_BATCH_1_CALCULATORS } from "./guides/ai-batch-1";
+import { BATCH_2A_CALCULATORS } from "./guides/batch-2a";
 
 export type CalculatorCategorySlug = "ai" | "cloud" | "saas";
 
@@ -85,15 +86,16 @@ export const CATEGORIES: readonly CategoryMeta[] = [
 
 /**
  * Master Strategy/Registry catalog of calculators.
- * Batch 1 (AI API Calculators #1-5) is live; Batch 2 & 3 expand in Step 7.
+ * Batch 1 (#1-5) + Batch 2A (#6-10) are live; Batch 2B & 3 expand next.
  */
 export const CALCULATORS: readonly CalculatorMeta[] = [
   ...AI_BATCH_1_CALCULATORS,
+  ...BATCH_2A_CALCULATORS,
 ];
 
 /**
  * Policy & directory routes currently live on the site.
- * Expanded automatically as routes are added in Steps 4 and 5 so sitemap.xml never lists 404s.
+ * Expanded automatically as routes are added so sitemap.xml never lists 404s.
  */
 export const PUBLISHED_STATIC_ROUTES: readonly {
   path: string;
@@ -103,6 +105,7 @@ export const PUBLISHED_STATIC_ROUTES: readonly {
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/calculators", priority: 0.9, changeFrequency: "weekly" },
   { path: "/calculators/ai", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/calculators/cloud", priority: 0.85, changeFrequency: "weekly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.4, changeFrequency: "monthly" },

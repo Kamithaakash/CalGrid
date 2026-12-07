@@ -216,3 +216,121 @@ export const VECTOR_DB_RATES = {
     baseMonthlyFee: 19,
   },
 } as const;
+
+/**
+ * AI Image & Video Generation API benchmark rates (USD per image / per video second).
+ */
+export const IMAGE_VIDEO_API_RATES = {
+  imageModels: {
+    fluxSchnell: { label: "Flux.1 Schnell", perImage: 0.003, tier: "Fast / Draft" },
+    fluxPro: { label: "Flux 1.1 Pro", perImage: 0.04, tier: "Photorealistic" },
+    gptImageMedium: { label: "OpenAI gpt-image-1 (Medium)", perImage: 0.042, tier: "General Purpose" },
+    gptImageHigh: { label: "OpenAI gpt-image-1 (High)", perImage: 0.167, tier: "Studio Quality" },
+    midjourneyApi: { label: "Midjourney / Ideogram API", perImage: 0.06, tier: "Design & Typography" },
+  },
+  videoModels: {
+    runwayGen4: { label: "Runway Gen-4 Turbo", perSecond: 0.05, tier: "Commercial Fast" },
+    klingPro: { label: "Kling 2.0 Pro (1080p)", perSecond: 0.14, tier: "Cinematic" },
+    googleVeo: { label: "Google Veo 3 (with Audio)", perSecond: 0.35, tier: "Flagship Cinema" },
+    openaiSora: { label: "OpenAI Sora 2 (1080p)", perSecond: 0.4, tier: "Flagship Video" },
+  },
+} as const;
+
+/**
+ * Self-Hosted GPU rental benchmark rates (RunPod / Lambda Cloud on-demand USD/hr)
+ * with realistic sustained batching throughput (output tokens/sec under production load).
+ */
+export const GPU_HOSTING_RATES = {
+  rtx4090: {
+    label: "1× RTX 4090 (24GB VRAM)",
+    hourlyUsd: 0.59,
+    sustainedTokensPerSec: 120,
+    recommendedModels: "8B–14B quantized (Llama / Qwen)",
+  },
+  a100_80: {
+    label: "1× A100 80GB SXM",
+    hourlyUsd: 1.69,
+    sustainedTokensPerSec: 320,
+    recommendedModels: "32B–70B FP8/AWQ",
+  },
+  h100_80: {
+    label: "1× H100 80GB SXM",
+    hourlyUsd: 2.99,
+    sustainedTokensPerSec: 680,
+    recommendedModels: "70B FP8 high-throughput vLLM",
+  },
+  h100_2x: {
+    label: "2× H100 80GB SXM Cluster",
+    hourlyUsd: 5.98,
+    sustainedTokensPerSec: 1_300,
+    recommendedModels: "70B–120B low-latency production",
+  },
+} as const;
+
+/**
+ * Cloudflare Workers vs. AWS Lambda benchmark rates (USD, us-east-1).
+ */
+export const SERVERLESS_COMPUTE_RATES = {
+  cloudflareWorkers: {
+    baseMonthlyUsd: 5.0,
+    includedRequests: 10_000_000,
+    perMillionRequestsUsd: 0.3,
+    includedCpuMs: 30_000_000,
+    perMillionCpuMsUsd: 0.02,
+    egressPerGbUsd: 0.0,
+  },
+  awsLambda: {
+    freeRequests: 1_000_000,
+    perMillionRequestsUsd: 0.2,
+    freeGbSeconds: 400_000,
+    perGbSecondUsd: 0.0000166667,
+    apiGatewayPerMillionUsd: 1.0,
+    freeEgressGb: 100,
+    egressPerGbUsd: 0.09,
+  },
+} as const;
+
+/**
+ * Vercel Pro plan overage benchmark rates (USD).
+ */
+export const VERCEL_PRO_RATES = {
+  seatMonthlyUsd: 20,
+  includedFastDataTransferGb: 1_000,
+  overageFastDataTransferPerGbUsd: 0.15,
+  includedEdgeRequests: 10_000_000,
+  overageEdgeRequestsPer1MUsd: 2.0,
+  includedFunctionGbHours: 1_000,
+  overageFunctionGbHourUsd: 0.18,
+  includedImageTransformations: 5_000,
+  overageImagePer1kUsd: 0.05,
+} as const;
+
+/**
+ * Serverless Postgres benchmark rates: Neon vs. Supabase (USD).
+ */
+export const SERVERLESS_POSTGRES_RATES = {
+  neon: {
+    baseMonthlyUsd: 19,
+    includedStorageGb: 10,
+    storageOveragePerGbUsd: 0.35,
+    includedCuHours: 300,
+    cuHourOverageUsd: 0.16,
+    includedBranches: 10,
+    extraBranchMonthlyUsd: 1.5,
+  },
+  supabase: {
+    baseMonthlyUsd: 25,
+    includedComputeCreditUsd: 10,
+    includedStorageGb: 8,
+    storageOveragePerGbUsd: 0.125,
+    includedEgressGb: 250,
+    egressOveragePerGbUsd: 0.09,
+    computeTiers: {
+      micro: { label: "Micro (1GB RAM)", monthlyUsd: 10 },
+      small: { label: "Small (2GB RAM)", monthlyUsd: 15 },
+      medium: { label: "Medium (4GB RAM)", monthlyUsd: 60 },
+      large: { label: "Large (8GB RAM)", monthlyUsd: 110 },
+      xlarge: { label: "XL (16GB RAM)", monthlyUsd: 210 },
+    },
+  },
+} as const;

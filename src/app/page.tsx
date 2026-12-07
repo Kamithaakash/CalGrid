@@ -38,7 +38,8 @@ const CATEGORIES = [
 ] as const;
 
 export default function HomePage() {
-  const featuredCalculators = getPublishedCalculators();
+  const allCalculators = getPublishedCalculators();
+  const featuredCalculators = allCalculators.slice(0, 6);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -66,7 +67,7 @@ export default function HomePage() {
             href="/calculators"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            View All Tools ({featuredCalculators.length})
+            View All Tools ({allCalculators.length})
           </Link>
         </div>
       </section>
