@@ -24,17 +24,17 @@ export function ResultMetricCard({
   variant = "default",
 }: ResultMetricCardProps) {
   return (
-    <div className={`rounded-xl border p-4 ${VARIANT_CLASSES[variant]}`}>
-      <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
+    <div className={`rounded-xl border p-3.5 sm:p-4 ${VARIANT_CLASSES[variant]}`}>
+      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-600 sm:text-xs">
         {label}
       </p>
       <p
-        className={`mt-1 font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${VALUE_CLASSES[variant]}`}
+        className={`mt-1 break-words font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${VALUE_CLASSES[variant]}`}
       >
         {value}
       </p>
       {sublabel ? (
-        <p className="mt-1 text-xs text-slate-600">{sublabel}</p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-600">{sublabel}</p>
       ) : null}
     </div>
   );

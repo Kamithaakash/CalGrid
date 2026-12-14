@@ -52,12 +52,15 @@ export default function AllCalculatorsPage() {
         </p>
       </header>
 
-      <section aria-label="Category hubs" className="mt-8 flex flex-wrap gap-2">
+      <section
+        aria-label="Category hubs"
+        className="no-scrollbar -mx-4 mt-6 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+      >
         {categories.map((cat) => (
           <Link
             key={cat.slug}
             href={`/calculators/${cat.slug}`}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+            className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
           >
             {cat.name}
           </Link>

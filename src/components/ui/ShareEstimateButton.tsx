@@ -40,16 +40,16 @@ export function ShareEstimateButton({
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:py-2.5"
       >
         {status === "copied" ? (
           <>
-            <Check className="h-4 w-4" aria-hidden="true" />
+            <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
             Shareable Link Copied
           </>
         ) : (
           <>
-            <Link2 className="h-4 w-4" aria-hidden="true" />
+            <Link2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             {label}
           </>
         )}

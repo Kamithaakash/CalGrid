@@ -64,23 +64,30 @@ export function SliderInputPair({
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-medium text-slate-900">
-          {label}
-        </label>
+      <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-1.5">
+          <label htmlFor={id} className="text-sm font-medium text-slate-900">
+            {label}
+          </label>
+          {formattedValue ? (
+            <span className="text-xs font-mono tabular-nums text-slate-500 sm:hidden">
+              {formattedValue}
+            </span>
+          ) : null}
+        </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2 sm:justify-end">
           {formattedValue ? (
             <span className="hidden text-xs font-mono tabular-nums text-slate-500 sm:inline">
               {formattedValue}
             </span>
           ) : null}
 
-          <div className="relative flex items-center">
+          <div className="relative flex w-full items-center sm:w-auto">
             {prefix ? (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-2.5 text-sm font-mono text-slate-500"
+                className="pointer-events-none absolute left-3 text-sm font-mono text-slate-500"
               >
                 {prefix}
               </span>
@@ -95,14 +102,14 @@ export function SliderInputPair({
               value={safeValue}
               aria-describedby={helperId}
               onChange={handleNumberChange}
-              className={`w-32 rounded-lg border border-slate-300 bg-white py-1.5 text-right font-mono text-sm font-medium tabular-nums text-slate-900 transition-colors hover:border-slate-400 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/25 ${
-                prefix ? "pl-6" : "pl-2.5"
-              } ${suffix ? "pr-12" : "pr-2.5"}`}
+              className={`min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 text-right font-mono text-base font-medium tabular-nums text-slate-900 transition-colors hover:border-slate-400 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/25 sm:min-h-0 sm:w-36 sm:py-1.5 sm:text-sm ${
+                prefix ? "pl-7" : "pl-3"
+              } ${suffix ? "pr-13" : "pr-3"}`}
             />
             {suffix ? (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-2.5 text-xs font-medium text-slate-500"
+                className="pointer-events-none absolute right-3 text-xs font-medium text-slate-500"
               >
                 {suffix}
               </span>
@@ -111,18 +118,20 @@ export function SliderInputPair({
         </div>
       </div>
 
-      <input
-        id={sliderId}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={safeValue}
-        aria-label={`${label} slider`}
-        aria-describedby={helperId}
-        onChange={handleSliderChange}
-        className="calcgrid-slider"
-      />
+      <div className="flex min-h-[32px] items-center">
+        <input
+          id={sliderId}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={safeValue}
+          aria-label={`${label} slider`}
+          aria-describedby={helperId}
+          onChange={handleSliderChange}
+          className="calcgrid-slider"
+        />
+      </div>
 
       {helperText ? (
         <p id={helperId} className="text-xs leading-relaxed text-slate-600">
